@@ -288,3 +288,24 @@ def test_renommage_refuse_un_format_invalide():
     sortie = subprocess.run([sys.executable, str(RACINE / "outils" / "renommer_depot.py"), "pas-valide", "--simuler"],
                             cwd=RACINE, capture_output=True, text=True)
     assert sortie.returncode != 0
+
+
+HOOKS = PLUGIN / "hooks" / "hooks.json"
+ENVOIS = ["mcp__claude_ai_Gmail__send_email", "mcp__gmail__send_message", "mcp__claude_ai_Gmail__send_draft",
+          "mcp__gmail__sendEmail", "mcp__Microsoft_365__outlook_send_mail", "mcp__Microsoft_365__outlook_send_draft_mail"]
+LECTURES = ["mcp__claude_ai_Gmail__create_draft", "mcp__claude_ai_Gmail__search_threads", "mcp__gmail__list_labels",
+            "mcp__gmail__list_sendas_aliases", "mcp__airtable__list_records", "mcp__slack__send_message", "Bash", "Read"]
+
+
+def test_hook_envoi_demande_confirmation():
+    """Le hook force une confirmation sur tout outil d'envoi de mail, et seulement sur eux."""
+    entree = json.loads(HOOKS.read_text(encoding="utf-8"))["hooks"]["PreToolUse"][0]
+    filtre = re.compile(entree["matcher"])
+    assert [n for n in ENVOIS if not filtre.search(n)] == []
+    assert [n for n in LECTURES if filtre.search(n)] == []
+    assert [n for n in ENVOIS if not filtre.fullmatch(n)] == []
+    sortie = subprocess.run(["bash", "-c", entree["hooks"][0]["command"]], input="{}", capture_output=True,
+                            text=True, check=True).stdout
+    decision = json.loads(sortie)["hookSpecificOutput"]
+    assert decision["hookEventName"] == "PreToolUse"
+    assert decision["permissionDecision"] == "ask"

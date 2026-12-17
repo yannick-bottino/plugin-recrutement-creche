@@ -7,7 +7,7 @@ table Airtable `Paramètres`, lue au début de chaque tâche. Ce fichier sert à
 ## Structure
 
 - `recrutement-creche/` : le plugin (seul dossier installé). Manifestes `.claude-plugin/plugin.json` et
-  `.codex-plugin/plugin.json`, connecteurs OpenAI `.app.json`, `skills/`, `commands/`, `dashboard/`,
+  `.codex-plugin/plugin.json`, connecteurs OpenAI `.app.json`, `skills/`, `commands/`, `hooks/` (confirmation avant envoi, Claude Code), `dashboard/`,
   `GUIDE-CONNECTEURS.md`.
 - `.claude-plugin/marketplace.json` et `.agents/plugins/marketplace.json` : catalogues Claude et Codex.
 - `INSTALLER.md` : marche à suivre lue par l'assistant quand on lui donne le lien du dépôt.

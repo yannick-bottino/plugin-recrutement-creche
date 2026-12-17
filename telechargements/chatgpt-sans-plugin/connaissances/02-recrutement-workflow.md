@@ -35,7 +35,7 @@ Si un outil manque, dire lequel et proposer ce qui reste possible. Ne jamais inv
 
 Ces règles s'appliquent à toute tâche, quel que soit le sujet. Les relire avant de présenter un brouillon.
 
-1. **Brouillon d'abord.** Le plugin rédige la réponse, la présente dans la conversation et crée le brouillon dans le bon fil Gmail. Il ne l'envoie qu'après un accord explicite (« envoie ») de la personne responsable. Si la plateforme ne permet pas l'envoi, la personne envoie elle-même depuis Gmail. Aucun mode ne suspend cette règle, y compris pour un envoi programmé (le plugin ne programme rien).
+1. **Brouillon d'abord.** Le plugin rédige la réponse, la présente dans la conversation et crée le brouillon dans le bon fil Gmail. Il ne l'envoie qu'après un accord explicite (« envoie ») de la personne responsable. Si la plateforme ne permet pas l'envoi, la personne envoie elle-même depuis Gmail. Aucun mode ne suspend cette règle, y compris pour un envoi programmé (le plugin ne programme rien). Si l'application affiche une demande de confirmation avant l'envoi, la laisser à la personne : ne jamais chercher à la contourner.
 2. **Expéditeur.** Tout mail à une famille part de l'alias {{emails.recrutement}}, jamais de l'adresse personnelle
    de {{responsable.email}}. L'adresse personnelle n'apparaît dans aucun mail famille, pas même en copie : quand
    un suivi demande une copie, c'est l'alias. Après création du brouillon, vérifier l'expéditeur et les
