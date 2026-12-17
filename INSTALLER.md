@@ -35,11 +35,23 @@ codex plugin marketplace add yannick-bottino/plugin-recrutement-creche
 Puis demande à la personne d'ouvrir l'écran des plugins de Codex, de choisir « Recrutement crèche » et de
 cliquer sur installer, d'autoriser les connecteurs proposés, puis d'écrire « lance la configuration ».
 
-**Application Claude ou Cowork.** Tu ne peux pas installer toi-même. Guide la personne :
-télécharger `https://github.com/yannick-bottino/plugin-recrutement-creche/raw/main/telechargements/recrutement-creche.plugin`,
-ouvrir l'écran de gestion des plugins dans les paramètres de Claude, importer le fichier (ou ajouter le
-catalogue depuis l'adresse GitHub du dépôt si l'écran le propose), puis écrire « lance la configuration » dans
-une nouvelle conversation. Les intitulés de menus changent : décris où chercher sans promettre un libellé exact.
+**Application Claude ou Cowork.** Tu ne peux pas installer toi-même. Guide la personne, une étape par
+message, en attendant qu'elle confirme chaque étape :
+
+1. Ouvrir **Customize** dans la barre latérale, onglet **Plugins** (ou l'adresse claude.ai/customize/plugins).
+2. Cliquer sur **Add**, puis **Add marketplace**, puis **Add from a repository**, et coller
+   `yannick-bottino/plugin-recrutement-creche`.
+3. Activer **Sync automatically** si l'option est proposée, pour recevoir les mises à jour sans rien faire.
+4. Installer le plugin **recrutement-creche** depuis ce catalogue.
+5. Vérifier dans les paramètres de Claude (rubrique Connecteurs) que Gmail, Google Drive, Google Agenda et
+   Airtable sont connectés avec le compte du recrutement.
+6. Ouvrir une nouvelle conversation et écrire « Lance la configuration du recrutement. ».
+
+Les intitulés ci-dessus sont ceux de l'aide d'Anthropic ; ils peuvent apparaître traduits. Si l'ajout d'un
+catalogue n'est pas proposé, solution de repli : télécharger
+`https://github.com/yannick-bottino/plugin-recrutement-creche/raw/main/telechargements/recrutement-creche.plugin`
+et l'importer avec **Add**, puis **Upload plugin**. Préviens alors que ce plugin importé ne se mettra pas à jour
+tout seul.
 
 **ChatGPT avec plugins.** Tu ne peux pas installer toi-même. Guide la personne :
 télécharger `https://github.com/yannick-bottino/plugin-recrutement-creche/raw/main/telechargements/recrutement-creche.zip`,

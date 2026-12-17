@@ -9,19 +9,24 @@ Gmail, vérifie et range les dossiers d'inscription dans Google Drive, et dit o�
 Vous n'avez rien de technique à faire : l'assistant installe le plugin, vous pose ses questions et configure tout
 lui-même. Il prépare des brouillons et **n'envoie jamais un mail sans votre accord explicite**.
 
-## Démarrer en une phrase
+## Démarrer
 
 Copiez cette phrase dans Claude ou dans ChatGPT :
 
-> **Installe le plugin https://github.com/yannick-bottino/plugin-recrutement-creche et lance la configuration.**
+```text
+Installe le plugin https://github.com/yannick-bottino/plugin-recrutement-creche et lance la configuration.
+```
 
-L'assistant lit la marche à suivre du dépôt (`INSTALLER.md`) et vous guide pas à pas.
+Dans Claude Code et Codex, l'assistant installe le plugin lui-même. Dans l'application Claude et dans ChatGPT, il
+ne peut pas cliquer à votre place : il vous indique les boutons, un par un. Vous préférez suivre les étapes
+vous-même ? Voir [Installation pas à pas](#installation-pas-à-pas).
 
 ## Sommaire
 
 - [Comment ça marche](#comment-ça-marche)
-- [Installation](#installation)
+- [Installation pas à pas](#installation-pas-à-pas)
 - [Paramétrage](#paramétrage)
+- [Mettre à jour](#mettre-à-jour)
 - [Le parcours d'une famille](#le-parcours-dune-famille)
 - [Au quotidien](#au-quotidien)
 - [Garde-fous](#garde-fous)
@@ -45,25 +50,143 @@ officiels de Claude et de ChatGPT.
 Ce dépôt ne fait que fournir les instructions. **Aucune donnée de famille ne passe par lui** : tout reste dans
 vos comptes.
 
-## Installation
+## Installation pas à pas
 
-Le plus simple : copier la phrase du début dans votre assistant. Voici ce qui se passe ensuite.
+Choisissez votre application. Les phrases à copier sont dans les cadres gris : le bouton en haut à droite de
+chaque cadre les copie.
 
 ![Schéma d'installation : on copie la phrase dans l'assistant, qui lit INSTALLER.md puis oriente selon l'application (Claude Code, Codex, application Claude ou Cowork, ChatGPT avec ou sans plugins) jusqu'à la configuration et au plugin prêt.](docs/visuels/02-installation.excalidraw.svg)
 
-| Application | Ce qui se passe |
-|---|---|
-| **Claude Code** (terminal ou onglet Code de l'application) | Claude installe le plugin lui-même. Vous ouvrez une nouvelle conversation et tapez « lance la configuration ». |
-| **Codex** (application ou terminal) | Codex ajoute le catalogue du dépôt. Vous cliquez sur « Installer » dans l'écran des plugins, puis la configuration démarre. |
-| **Claude** (application, Cowork) | Vous téléchargez `telechargements/recrutement-creche.plugin` et l'importez dans l'écran des plugins (deux clics). Claude vous indique où. |
-| **ChatGPT** (avec les plugins) | Vous téléchargez `telechargements/recrutement-creche.zip` et l'importez dans la page Plugins. Dans un espace d'entreprise, un administrateur peut devoir l'autoriser. |
-| **ChatGPT sans plugins** | Vous créez un projet et y déposez les fichiers de `telechargements/chatgpt-sans-plugin/`. ChatGPT vous montre comment. |
+| Application | Méthode | Mises à jour |
+|---|---|---|
+| **Application Claude** (claude.ai, Claude desktop, Cowork) | Vous ajoutez le catalogue du dépôt dans les plugins. | Automatiques si la synchronisation est activée. |
+| **Claude Code** | Claude installe le plugin après votre accord. | Une commande, voir [Mettre à jour](#mettre-à-jour). |
+| **Codex** | Codex ajoute le catalogue, vous cliquez sur Installer. | Depuis le catalogue. |
+| **ChatGPT** (avec les plugins) | Vous importez un fichier `.zip`. | Nouvel import à chaque version. |
+| **ChatGPT sans plugins** | Vous créez un projet et y déposez des fichiers. | Nouveau dépôt des fichiers à chaque version. |
 
-Les connecteurs (Gmail, Google Drive, Google Agenda, Airtable) s'activent dans les paramètres de votre
-application. Le guide `recrutement-creche/GUIDE-CONNECTEURS.md` détaille chaque cas, et l'assistant vous
-l'explique au moment voulu. Aucune clé Google à créer.
+<details open>
+<summary><strong>Application Claude : claude.ai, Claude desktop, Cowork</strong></summary>
+
+Les plugins sont disponibles sur toutes les offres. Les menus de Claude sont nommés ici comme dans l'aide
+officielle d'Anthropic. Ils peuvent apparaître traduits ou légèrement différents chez vous.
+
+1. Dans la barre latérale, ouvrez **Customize**, puis l'onglet **Plugins** (ou allez directement sur
+   claude.ai/customize/plugins).
+2. Cliquez sur **Add**, puis **Add marketplace**, puis **Add from a repository**.
+3. Collez l'adresse du dépôt et validez :
+
+   ```text
+   yannick-bottino/plugin-recrutement-creche
+   ```
+
+4. Si l'option **Sync automatically** est proposée, activez-la : chaque nouvelle version arrivera toute seule.
+5. Dans le catalogue ajouté, installez le plugin **recrutement-creche**.
+6. Branchez les connecteurs Gmail, Google Drive, Google Agenda et Airtable dans les paramètres de Claude
+   (rubrique Connecteurs), avec le compte du recrutement. Détails : `recrutement-creche/GUIDE-CONNECTEURS.md`.
+7. Ouvrez une **nouvelle conversation** et écrivez :
+
+   ```text
+   Lance la configuration du recrutement.
+   ```
+
+Bloqué à une étape ? Écrivez dans Claude : « Je n'arrive pas à installer le plugin recrutement-creche, guide-moi
+écran par écran. »
+
+Pour un administrateur d'une offre Team ou Enterprise : la synchronisation d'un catalogue pour toute
+l'organisation depuis github.com demande, d'après l'aide d'Anthropic, un dépôt privé ou interne. Copiez ce
+dépôt dans un dépôt privé de votre organisation, puis synchronisez-le depuis les réglages de l'organisation.
+</details>
+
+<details>
+<summary><strong>Claude Code</strong> (terminal, ou onglet Code de l'application)</summary>
+
+1. Collez la phrase de démarrage :
+
+   ```text
+   Installe le plugin https://github.com/yannick-bottino/plugin-recrutement-creche et lance la configuration.
+   ```
+
+   Claude propose la commande d'installation et la lance après votre accord. Vous pouvez aussi la taper
+   vous-même :
+
+   ```bash
+   claude plugin install recrutement-creche --marketplace yannick-bottino/plugin-recrutement-creche
+   ```
+
+2. Ouvrez une nouvelle conversation, puis écrivez « Lance la configuration du recrutement. ».
+</details>
+
+<details>
+<summary><strong>Codex</strong> (application ou terminal)</summary>
+
+1. Collez la phrase de démarrage. Codex propose d'ajouter le catalogue et le fait après votre accord. Commande
+   équivalente :
+
+   ```bash
+   codex plugin marketplace add yannick-bottino/plugin-recrutement-creche
+   ```
+
+2. Ouvrez l'écran des plugins de Codex, choisissez « Recrutement crèche » et cliquez sur Installer.
+3. Autorisez les connecteurs proposés (Gmail, Google Drive, Google Agenda, Airtable).
+4. Écrivez « Lance la configuration du recrutement. ».
+</details>
+
+<details>
+<summary><strong>ChatGPT avec les plugins</strong></summary>
+
+1. Téléchargez le fichier
+   [recrutement-creche.zip](https://github.com/yannick-bottino/plugin-recrutement-creche/raw/main/telechargements/recrutement-creche.zip).
+2. Dans ChatGPT, ouvrez la page **Plugins** et importez ce fichier. Dans un espace d'entreprise, un
+   administrateur peut devoir l'autoriser.
+3. Autorisez les connecteurs proposés (Gmail, Google Drive, Google Agenda, Airtable).
+4. Écrivez « Lance la configuration du recrutement. ».
+
+Cet import n'a pas encore été vérifié de bout en bout, voir [Limites connues](#limites-connues). Si l'import
+n'est pas proposé, passez au parcours suivant.
+</details>
+
+<details>
+<summary><strong>ChatGPT sans plugins</strong></summary>
+
+1. Téléchargez le dossier `telechargements/chatgpt-sans-plugin/` de ce dépôt (bouton **Code**, puis
+   **Download ZIP**, puis ouvrez le dossier).
+2. Dans ChatGPT, créez un projet nommé « Recrutement ».
+3. Collez le contenu de `instructions.md` dans les instructions du projet.
+4. Déposez tous les fichiers du dossier `connaissances/` dans les fichiers du projet.
+5. Activez les connecteurs Gmail, Google Drive, Google Agenda et Airtable.
+6. Dans le projet, écrivez « Lance la configuration du recrutement. ».
+
+Cette version n'applique aucun garde-fou automatique : relisez chaque brouillon avant de l'envoyer.
+</details>
 
 ## Paramétrage
+
+Une fois le plugin installé, écrivez dans une nouvelle conversation :
+
+```text
+Lance la configuration du recrutement.
+```
+
+**À préparer avant de commencer** (ce qui manque pourra être donné plus tard) :
+
+- votre prénom, votre nom et votre fonction à la crèche ;
+- le nom, l'adresse et le téléphone de la crèche, son nombre de places, sa période de fermeture d'été ;
+- l'adresse mail de recrutement (l'alias depuis lequel partent les mails) et celles de la trésorerie, de la
+  vice-trésorerie, de la cuisine et du secrétariat ;
+- le prénom de la direction et son jour d'absence ;
+- le lien de visio des RDV 1 et 3, leurs horaires, le créneau d'observation du RDV 2 et le lien de réservation ;
+- les consignes pratiques données aux familles pour le RDV 2 (adresse, code, ce qu'il faut apporter).
+
+**Phrases utiles pendant la configuration :**
+
+| Vous écrivez | Effet |
+|---|---|
+| « Je ne sais pas » | La valeur est notée à renseigner, la configuration continue. |
+| « Reprends la configuration » | Après une interruption : l'assistant relit ce qui est enregistré et ne repose que les questions restantes. |
+| « Qu'est-ce qui reste à renseigner ? » | Liste des paramètres encore vides. |
+| « Change le lien de visio » | Modifie un seul paramètre, après confirmation. |
+| « Je reprends le recrutement » | Passation : seules vos informations personnelles sont demandées. |
 
 Au premier lancement, l'assistant configure tout en conversation. Vous pouvez répondre « je ne sais pas » à
 n'importe quelle question : la valeur sera demandée plus tard, au moment où elle servira.
@@ -86,6 +209,19 @@ d'existant. Si une base de recrutement existe déjà, il la reconnaît et propos
 
 L'assistant ajoute aussi dans Airtable six modèles de mails (premier contact, confirmations des RDV 1, 2 et 3,
 réservation du RDV 2, confirmation d'inscription), après vous les avoir montrés.
+
+## Mettre à jour
+
+| Application | Comment recevoir la nouvelle version |
+|---|---|
+| Application Claude | Automatique si **Sync automatically** est activé sur le catalogue. Sinon, bouton **Check for updates** sur le catalogue. |
+| Claude Code | `claude plugin marketplace update recrutement-creche`, puis nouvelle conversation. |
+| Codex | Depuis l'écran des plugins de Codex. |
+| ChatGPT avec plugins | Importer de nouveau le dernier `recrutement-creche.zip`. |
+| ChatGPT sans plugins | Remplacer les fichiers du projet par ceux du dernier `telechargements/chatgpt-sans-plugin/`. |
+
+Vos paramètres ne bougent pas lors d'une mise à jour : ils sont dans votre table Airtable « Paramètres », pas
+dans le plugin.
 
 ## Le parcours d'une famille
 
@@ -280,6 +416,10 @@ des modèles, jamais de donnée de famille.
 Voir `CLAUDE.md` (même contenu dans `AGENTS.md`) et `docs/CONVENTIONS-MODELE.md`. Tests :
 `python -m pytest tests`. Après toute modification du dossier `recrutement-creche/`, reconstruire les fichiers
 à télécharger : `python outils/construire.py`.
+
+Publier une version : monter la version dans les deux manifestes et dans le catalogue Claude, reconstruire,
+puis pousser sur `main`. Les utilisateurs qui ont ajouté le catalogue la reçoivent par synchronisation ; ceux
+de ChatGPT doivent importer de nouveau le fichier.
 
 Les schémas sont dans `docs/visuels/`. Pour en modifier un, glissez le fichier `.excalidraw.svg` dans
 excalidraw.com, modifiez-le, puis exportez-le en SVG avec l'option « Intégrer la scène ».
