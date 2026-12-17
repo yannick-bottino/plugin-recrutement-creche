@@ -1,0 +1,16 @@
+{
+  "description": "Garde-fou du plugin recrutement-creche : tout envoi de mail demande une confirmation de la personne.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*[Mm]ail.*[Ss]end(_|[A-Z]|$).*|mcp__.*[Ss]end(_|[A-Z]).*[Mm]ail.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"Envoi de mail. Le plugin recrutement-creche exige votre accord explicite : relisez le brouillon avant de confirmer.\"}}'"
+          }
+        ]
+      }
+    ]
+  }
+}

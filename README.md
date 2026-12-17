@@ -290,7 +290,7 @@ Ces règles sont inscrites dans les instructions du plugin et s'appliquent à to
 
 | Règle | En pratique |
 |---|---|
-| Brouillon d'abord | Rien n'est envoyé sans votre « envoie ». Aucun mode ne suspend cette règle, et le plugin ne programme aucun envoi. |
+| Brouillon d'abord | Rien n'est envoyé sans votre « envoie ». Aucun mode ne suspend cette règle, et le plugin ne programme aucun envoi. Dans Claude Code, un hook du plugin ajoute une fenêtre de confirmation avant tout envoi de mail : même si l'assistant se trompait, rien ne part sans votre clic. |
 | Création et modification sur accord | Base, table, libellé, dossier, agenda : rien n'est créé sans votre accord. Rien d'existant n'est supprimé ni renommé. |
 | Bon expéditeur | Les mails aux familles partent de l'alias de recrutement. Après création du brouillon, l'assistant vérifie l'expéditeur et les destinataires. |
 | Urgence d'abord | Un signal d'urgence (santé ou sécurité d'un enfant, plainte, échéance d'une administration) arrête le déroulé normal : résumé court et vous décidez. Aucune action automatique. |
@@ -393,6 +393,10 @@ des modèles, jamais de donnée de famille.
 - Sans Airtable, la configuration ne peut pas continuer. Sans Gmail, Drive ou Agenda, elle continue et les
   paramètres concernés restent à renseigner.
 - Si la plateforme ne permet pas d'envoyer un brouillon, c'est vous qui l'envoyez depuis Gmail.
+- Le hook de confirmation avant envoi fonctionne dans Claude Code. D'après l'aide d'Anthropic, les hooks ne
+  s'appliquent pas dans le chat de l'application Claude ; pour Cowork, Codex et ChatGPT, ce n'est pas vérifié. Là,
+  seule la règle écrite du plugin protège : le verrou le plus sûr reste un connecteur Gmail limité aux brouillons,
+  si votre application propose ce réglage.
 
 ## Structure du dépôt
 

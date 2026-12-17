@@ -32,3 +32,7 @@ Le plugin déclare les connecteurs officiels dont il a besoin. À l'installation
 ## Règle de sécurité
 
 Le plugin rédige la réponse, la présente dans la conversation et crée le brouillon dans le bon fil Gmail. Il ne l'envoie qu'après un accord explicite (« envoie ») de la personne responsable. Si la plateforme ne permet pas l'envoi, la personne envoie elle-même depuis Gmail.
+
+Dans Claude Code, le plugin ajoute un hook : tout outil d'envoi de mail déclenche une fenêtre de confirmation, que
+la personne valide elle-même. Ailleurs, la règle reste écrite. Si votre application permet de limiter le
+connecteur Gmail à la lecture et aux brouillons, faites-le : aucun mail ne pourra partir sans vous.
