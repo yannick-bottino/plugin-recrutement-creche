@@ -1,0 +1,20 @@
+{
+  "name": "recrutement-creche",
+  "interface": {
+    "displayName": "Recrutement crèche"
+  },
+  "plugins": [
+    {
+      "name": "recrutement-creche",
+      "source": {
+        "source": "local",
+        "path": "./recrutement-creche"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

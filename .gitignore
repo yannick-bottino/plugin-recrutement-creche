@@ -1,0 +1,19 @@
+# Secrets : ne jamais commiter de clé ni de jeton
+credentials.json
+*.keys.json
+.env
+
+# Tableau de bord généré (contient des données de familles)
+**/dashboard/index.html
+
+# État local des assistants
+.claude/
+
+# Fichiers locaux
+.liste-noire.txt
+node_modules/
+__pycache__/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+desktop.ini

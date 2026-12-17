@@ -1,0 +1,29 @@
+{
+  "name": "recrutement-creche",
+  "version": "1.0.0",
+  "description": "Recrutement des familles d'une crèche : mails, fiches Airtable, rendez-vous, dossiers d'inscription et suivi du pipeline. Se configure en conversation au premier lancement.",
+  "author": {
+    "name": "Contributeurs du projet plugin-recrutement-creche",
+    "url": "https://github.com/yannick-bottino/plugin-recrutement-creche"
+  },
+  "homepage": "https://github.com/yannick-bottino/plugin-recrutement-creche",
+  "repository": "https://github.com/yannick-bottino/plugin-recrutement-creche",
+  "license": "MIT",
+  "keywords": ["recrutement", "creche", "airtable", "gmail", "drive", "pipeline"],
+  "skills": "./skills/",
+  "apps": "./.app.json",
+  "interface": {
+    "displayName": "Recrutement crèche",
+    "shortDescription": "Pipeline de recrutement des familles d'une crèche",
+    "longDescription": "Traite les mails de recrutement d'une crèche, retrouve et met à jour les fiches familles dans Airtable, prépare les brouillons de réponse dans Gmail, vérifie et archive les dossiers d'inscription dans Google Drive, et donne l'état du pipeline. Au premier lancement, l'assistant guide la configuration : base Airtable, libellés Gmail, dossiers Drive, signature.",
+    "developerName": "Contributeurs plugin-recrutement-creche",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "websiteURL": "https://github.com/yannick-bottino/plugin-recrutement-creche",
+    "defaultPrompt": [
+      "Lance la configuration du recrutement",
+      "Traite les nouveaux mails de recrutement",
+      "Où en est le recrutement de la promo en cours ?"
+    ]
+  }
+}

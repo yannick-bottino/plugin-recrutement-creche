@@ -1,0 +1,17 @@
+{
+  "name": "recrutement-creche",
+  "owner": {
+    "name": "Contributeurs du projet plugin-recrutement-creche"
+  },
+  "metadata": {
+    "description": "Plugin de recrutement des familles pour les crèches"
+  },
+  "plugins": [
+    {
+      "name": "recrutement-creche",
+      "source": "./recrutement-creche",
+      "description": "Recrutement des familles d'une crèche, configuré en conversation au premier lancement",
+      "version": "1.0.0"
+    }
+  ]
+}

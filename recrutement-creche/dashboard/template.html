@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Recrutement : {{creche.nom}}</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --bg-primary: #f0f2f5;
+            --bg-card: #ffffff;
+            --bg-header: #1a1a2e;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --text-on-dark: #ffffff;
+            --color-integre: #28a745;
+            --color-adaptation: #ffc107;
+            --color-rdv3: #e83e8c;
+            --color-rdv2: #6f42c1;
+            --color-rdv1: #4C72B0;
+            --color-prospect: #adb5bd;
+            --color-valide: #20c997;
+            --color-suspendu: #fd7e14;
+            --color-desiste: #dc3545;
+            --color-non-retenu: #795548;
+            --color-libre: #e9ecef;
+            --positive: #28a745;
+            --negative: #dc3545;
+            --warning: #ffc107;
+            --gap: 16px;
+            --radius: 10px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--gap);
+        }
+
+        .dashboard-header {
+            background: var(--bg-header);
+            color: var(--text-on-dark);
+            padding: 20px 28px;
+            border-radius: var(--radius);
+            margin-bottom: var(--gap);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .dashboard-header h1 { font-size: 22px; font-weight: 700; }
+        .dashboard-header .subtitle { font-size: 13px; color: rgba(255,255,255,0.6); }
+
+        .filters {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .filter-group { display: flex; align-items: center; gap: 6px; }
+        .filter-group label { font-size: 12px; color: rgba(255,255,255,0.7); }
+        .filter-group select {
+            padding: 6px 10px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 4px;
+            background: rgba(255,255,255,0.1);
+            color: var(--text-on-dark);
+            font-size: 13px;
+        }
+        .filter-group select option { background: var(--bg-header); color: var(--text-on-dark); }
+
+        /* KPI Cards */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: var(--gap);
+            margin-bottom: var(--gap);
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--color-integre);
+        }
+
+        .kpi-card.warn { border-left-color: var(--warning); }
+        .kpi-card.danger { border-left-color: var(--negative); }
+        .kpi-card.info { border-left-color: var(--color-rdv1); }
+        .kpi-card.neutral { border-left-color: var(--text-secondary); }
+
+        .kpi-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .kpi-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .kpi-sub { font-size: 13px; color: var(--text-secondary); }
+        .kpi-sub.positive { color: var(--positive); }
+        .kpi-sub.negative { color: var(--negative); }
+
+        /* Chart layout */
+        .chart-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: var(--gap);
+            margin-bottom: var(--gap);
+        }
+
+        .chart-container {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .chart-container h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .chart-container canvas { max-height: 300px; }
+
+        /* Table */
+        .table-section {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            overflow-x: auto;
+            margin-bottom: var(--gap);
+        }
+
+        .table-section h3 { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+
+        .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+
+        .data-table thead th {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 2px solid #dee2e6;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .data-table thead th:hover { color: var(--text-primary); background: #f8f9fa; }
+
+        .data-table tbody td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .data-table tbody tr:hover { background: #f8f9fa; }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .badge-prospect { background: var(--color-prospect); color: #333; }
+        .badge-rdv1 { background: var(--color-rdv1); }
+        .badge-rdv2 { background: var(--color-rdv2); }
+        .badge-rdv3 { background: var(--color-rdv3); }
+        .badge-valide { background: var(--color-valide); }
+        .badge-adaptation { background: var(--color-adaptation); color: #333; }
+        .badge-integre { background: var(--color-integre); }
+        .badge-suspendu { background: var(--color-suspendu); }
+        .badge-desiste { background: var(--color-desiste); }
+        .badge-non-retenu { background: var(--color-non-retenu); }
+
+        .dashboard-footer {
+            text-align: center;
+            padding: 12px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-header { flex-direction: column; align-items: flex-start; }
+            .kpi-row { grid-template-columns: repeat(2, 1fr); }
+            .chart-row { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            body { background: white; }
+            .filters { display: none; }
+            .chart-container { break-inside: avoid; }
+            .kpi-card { border: 1px solid #dee2e6; box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div>
+                <h1>{{creche.nom}} : Recrutement</h1>
+                <div class="subtitle">Dashboard de suivi du remplissage et du pipeline</div>
+            </div>
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="filter-annee">Année cible</label>
+                    <select id="filter-annee" onchange="dashboard.applyFilters()">
+                        <option value="all">Toutes</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <section class="kpi-row">
+            <div class="kpi-card" id="kpi-remplissage">
+                <div class="kpi-label">Remplissage actuel</div>
+                <div class="kpi-value" id="kpi-remplissage-val">-</div>
+                <div class="kpi-sub" id="kpi-remplissage-sub">-</div>
+            </div>
+            <div class="kpi-card info" id="kpi-places">
+                <div class="kpi-label">Places disponibles</div>
+                <div class="kpi-value" id="kpi-places-val">-</div>
+                <div class="kpi-sub" id="kpi-places-sub">sur {{creche.capacite}} places</div>
+            </div>
+            <div class="kpi-card danger">
+                <div class="kpi-label" id="kpi-departs-label">Départs</div>
+                <div class="kpi-value" id="kpi-departs-val">-</div>
+                <div class="kpi-sub" id="kpi-departs-sub">-</div>
+            </div>
+            <div class="kpi-card warn">
+                <div class="kpi-label">Pipeline actif</div>
+                <div class="kpi-value" id="kpi-pipeline-val">-</div>
+                <div class="kpi-sub" id="kpi-pipeline-sub">-</div>
+            </div>
+            <div class="kpi-card neutral">
+                <div class="kpi-label">Couverture pipeline</div>
+                <div class="kpi-value" id="kpi-couverture-val">-</div>
+                <div class="kpi-sub" id="kpi-couverture-sub">pipeline / places à pourvoir</div>
+            </div>
+        </section>
+
+        <section class="chart-row">
+            <div class="chart-container">
+                <h3>Remplissage de la crèche</h3>
+                <canvas id="chart-remplissage"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Funnel du pipeline</h3>
+                <canvas id="chart-funnel"></canvas>
+            </div>
+        </section>
+
+        <section class="chart-row">
+            <div class="chart-container">
+                <h3 id="title-previsionnel">Prévisionnel rentrée</h3>
+                <canvas id="chart-previsionnel"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Répartition par source</h3>
+                <canvas id="chart-sources"></canvas>
+            </div>
+        </section>
+
+        <section class="chart-row" style="grid-template-columns: 1fr;">
+            <div class="chart-container">
+                <h3>Projection temporelle des effectifs</h3>
+                <canvas id="chart-timeline" style="max-height:400px;"></canvas>
+            </div>
+        </section>
+
+        <section class="table-section">
+            <h3>Fiches candidates</h3>
+            <div id="table-container"></div>
+        </section>
+
+        <footer class="dashboard-footer">
+            <span>Données au : <span id="data-date">-</span> | {{creche.nom}} | Capacité : <span id="footer-capacity">{{creche.capacite}}</span> places</span>
+        </footer>
+    </div>
+
+    <script>
+        // ===== DATA INJECTION (replaced by /statut-recrutement) =====
+        const DATA = /*__DATA__*/[]/*__END_DATA__*/;
+        const CAPACITY = /*__CAPACITY__*/{{creche.capacite}}/*__END_CAPACITY__*/;
+        const GENERATED_AT = /*__GENERATED_AT__*/""/*__END_GENERATED_AT__*/;
+
+        // ===== ANNÉE SCOLAIRE (calculée à partir de la date du jour) =====
+        // Règle : l'année scolaire commence en septembre. SCHOOL_START est l'année de début de l'année
+        // scolaire en cours (septembre à décembre : année courante ; janvier à août : année précédente).
+        // Un grand (dernière année de crèche) est né en SCHOOL_START - 2. Les grands partent à la prochaine
+        // rentrée, en septembre NEXT_RENTREE = SCHOOL_START + 1.
+        // Exemple : si SCHOOL_START vaut AAAA, les grands sont nés en AAAA - 2 et partent en sept. AAAA + 1.
+        const TODAY = new Date();
+        const SCHOOL_START = TODAY.getMonth() >= 8 ? TODAY.getFullYear() : TODAY.getFullYear() - 1;
+        const NEXT_RENTREE = SCHOOL_START + 1;
+        const LEAVING_BIRTH_YEAR = SCHOOL_START - 2;
+
+        // ===== COLOR MAP =====
+        const STATE_COLORS = {
+            'Prospect': '#adb5bd',
+            'RDV 1': '#4C72B0',
+            'RDV 2': '#6f42c1',
+            'RDV 3': '#e83e8c',
+            'Validé': '#20c997',
+            'En adaptation': '#ffc107',
+            'Intégré': '#28a745',
+            'Suspendu': '#fd7e14',
+            'Désisté': '#dc3545',
+            'Non retenu': '#795548'
+        };
+
+        const STATE_BADGE_CLASS = {
+            'Prospect': 'badge-prospect',
+            'RDV 1': 'badge-rdv1',
+            'RDV 2': 'badge-rdv2',
+            'RDV 3': 'badge-rdv3',
+            'Validé': 'badge-valide',
+            'En adaptation': 'badge-adaptation',
+            'Intégré': 'badge-integre',
+            'Suspendu': 'badge-suspendu',
+            'Désisté': 'badge-desiste',
+            'Non retenu': 'badge-non-retenu'
+        };
+
+        const PIPELINE_STATES = ['Prospect', 'RDV 1', 'RDV 2', 'RDV 3', 'Validé', 'En adaptation'];
+        const ACTIVE_STATES = ['Intégré', 'En adaptation'];
+        const FUNNEL_ORDER = ['Prospect', 'RDV 1', 'RDV 2', 'RDV 3', 'Validé', 'En adaptation', 'Intégré'];
+        const CLOSED_STATES = ['Suspendu', 'Désisté', 'Non retenu'];
+
+        // ===== UTILITIES =====
+        function countByField(data, field) {
+            const counts = {};
+            data.forEach(d => {
+                const val = d[field] || 'Non renseigné';
+                counts[val] = (counts[val] || 0) + 1;
+            });
+            return counts;
+        }
+
+        function ageInMonths(ddn) {
+            if (!ddn) return null;
+            const birth = new Date(ddn);
+            const now = new Date();
+            return (now.getFullYear() - birth.getFullYear()) * 12 + (now.getMonth() - birth.getMonth());
+        }
+
+        function birthYear(ddn) {
+            if (!ddn) return null;
+            return new Date(ddn).getFullYear();
+        }
+
+        // ===== DASHBOARD CLASS =====
+        class Dashboard {
+            constructor(data, capacity) {
+                this.rawData = data;
+                this.filteredData = data;
+                this.capacity = capacity;
+                this.charts = {};
+                this.sortCol = null;
+                this.sortDir = 'asc';
+                this.init();
+            }
+
+            init() {
+                document.getElementById('data-date').textContent = GENERATED_AT || new Date().toLocaleDateString('fr-FR');
+                document.getElementById('footer-capacity').textContent = this.capacity;
+                document.getElementById('title-previsionnel').textContent = `Prévisionnel rentrée sept. ${NEXT_RENTREE}`;
+                this.populateFilters();
+                this.renderAll();
+            }
+
+            populateFilters() {
+                const annees = [...new Set(this.rawData.flatMap(d => d.anneeCible || []))].sort();
+                const select = document.getElementById('filter-annee');
+                annees.forEach(a => {
+                    const opt = document.createElement('option');
+                    opt.value = a;
+                    opt.textContent = a;
+                    select.appendChild(opt);
+                });
+            }
+
+            applyFilters() {
+                const annee = document.getElementById('filter-annee').value;
+                this.filteredData = this.rawData.filter(d => {
+                    if (annee === 'all') return true;
+                    // Enfants actifs (Integre/En adaptation) : inclure s'ils ne partent pas
+                    // avant cette année scolaire. Ex: "AAAA-AAAA" → départs = nés en AAAA - 3
+                    if (ACTIVE_STATES.includes(d.etat)) {
+                        const startYear = parseInt(annee.split('-')[0]);
+                        const departYear = startYear - 3; // enfants nes cette annee → ecole maternelle
+                        const by = birthYear(d.ddn);
+                        // Inclure si l'enfant ne part pas (ne en annee > departYear)
+                        return by === null || by > departYear;
+                    }
+                    // Pipeline et autres : filtrer par anneeCible
+                    if (!(d.anneeCible || []).includes(annee)) return false;
+                    return true;
+                });
+                this.renderAll();
+            }
+
+            renderAll() {
+                this.renderKPIs();
+                this.renderCharts();
+                this.renderTable();
+            }
+
+            renderKPIs() {
+                const data = this.filteredData;
+                const integres = data.filter(d => d.etat === 'Intégré').length;
+                const enAdaptation = data.filter(d => d.etat === 'En adaptation').length;
+                const occupes = integres + enAdaptation;
+                const placesDispo = Math.max(0, this.capacity - occupes);
+                const pct = ((occupes / this.capacity) * 100).toFixed(0);
+
+                // Départs à la prochaine rentrée : enfants intégrés/en adaptation nés en LEAVING_BIRTH_YEAR
+                const departs = data.filter(d =>
+                    ACTIVE_STATES.includes(d.etat) && birthYear(d.ddn) === LEAVING_BIRTH_YEAR
+                ).length;
+
+                const pipeline = data.filter(d => PIPELINE_STATES.includes(d.etat)).length;
+                const placesAPourvoir = departs + placesDispo;
+                const couverture = placesAPourvoir > 0 ? ((pipeline / placesAPourvoir) * 100).toFixed(0) : '-';
+
+                document.getElementById('kpi-remplissage-val').textContent = `${occupes}/${this.capacity}`;
+                document.getElementById('kpi-remplissage-sub').textContent = `${pct}% de remplissage`;
+                document.getElementById('kpi-remplissage-sub').className = `kpi-sub ${occupes >= this.capacity ? 'positive' : 'negative'}`;
+
+                document.getElementById('kpi-places-val').textContent = placesDispo;
+
+                document.getElementById('kpi-departs-val').textContent = departs;
+                document.getElementById('kpi-departs-label').textContent = `Départs sept. ${NEXT_RENTREE}`;
+                document.getElementById('kpi-departs-sub').textContent = `enfants nés en ${LEAVING_BIRTH_YEAR}`;
+
+                document.getElementById('kpi-pipeline-val').textContent = pipeline;
+                const rdv3 = data.filter(d => d.etat === 'RDV 3').length;
+                const rdv1 = data.filter(d => d.etat === 'RDV 1').length;
+                const prospects = data.filter(d => d.etat === 'Prospect').length;
+                document.getElementById('kpi-pipeline-sub').textContent =
+                    `${rdv3} RDV3 · ${rdv1} RDV1 · ${prospects} prospects`;
+
+                document.getElementById('kpi-couverture-val').textContent =
+                    couverture === '-' ? '-' : `${couverture}%`;
+                const covClass = couverture >= 100 ? 'positive' : 'negative';
+                document.getElementById('kpi-couverture-sub').textContent =
+                    `${pipeline} en pipeline / ${placesAPourvoir} places à pourvoir`;
+                document.getElementById('kpi-couverture-sub').className = `kpi-sub ${covClass}`;
+            }
+
+            renderCharts() {
+                this.renderRemplissageChart();
+                this.renderFunnelChart();
+                this.renderPrevisionnelChart();
+                this.renderSourcesChart();
+                this.renderTimelineChart();
+            }
+
+            renderRemplissageChart() {
+                const data = this.filteredData;
+                const integres = data.filter(d => d.etat === 'Intégré').length;
+                const enAdaptation = data.filter(d => d.etat === 'En adaptation').length;
+                const libre = Math.max(0, this.capacity - integres - enAdaptation);
+
+                const ctx = document.getElementById('chart-remplissage').getContext('2d');
+                if (this.charts.remplissage) this.charts.remplissage.destroy();
+
+                this.charts.remplissage = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Intégrés', 'En adaptation', 'Libres'],
+                        datasets: [{
+                            data: [integres, enAdaptation, libre],
+                            backgroundColor: [
+                                STATE_COLORS['Intégré'],
+                                STATE_COLORS['En adaptation'],
+                                '#e9ecef'
+                            ],
+                            borderColor: '#ffffff',
+                            borderWidth: 3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '65%',
+                        plugins: {
+                            legend: { position: 'bottom', labels: { usePointStyle: true, padding: 16 } },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(ctx) {
+                                        const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                                        const pct = ((ctx.parsed / total) * 100).toFixed(0);
+                                        return `${ctx.label}: ${ctx.parsed} (${pct}%)`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            renderFunnelChart() {
+                const data = this.filteredData;
+                const stateCounts = countByField(data, 'etat');
+                const labels = [...FUNNEL_ORDER, ...CLOSED_STATES];
+                const values = labels.map(s => stateCounts[s] || 0);
+                const colors = labels.map(s => STATE_COLORS[s] || '#ccc');
+
+                const ctx = document.getElementById('chart-funnel').getContext('2d');
+                if (this.charts.funnel) this.charts.funnel.destroy();
+
+                this.charts.funnel = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Familles',
+                            data: values,
+                            backgroundColor: colors.map(c => c + 'CC'),
+                            borderColor: colors,
+                            borderWidth: 1,
+                            borderRadius: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        indexAxis: 'y',
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(ctx) { return `${ctx.parsed.x} famille(s)`; }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: { beginAtZero: true, ticks: { stepSize: 1 } },
+                            y: { grid: { display: false } }
+                        }
+                    }
+                });
+            }
+
+            renderPrevisionnelChart() {
+                const data = this.filteredData;
+
+                // Départs : intégrés/en adaptation nés en LEAVING_BIRTH_YEAR
+                const departs = data.filter(d =>
+                    ACTIVE_STATES.includes(d.etat) && birthYear(d.ddn) === LEAVING_BIRTH_YEAR
+                ).length;
+
+                // Entrees par probabilite
+                const haute = data.filter(d => ['RDV 3', 'Validé'].includes(d.etat)).length;
+                const moyenne = data.filter(d => ['RDV 1', 'RDV 2'].includes(d.etat)).length;
+                const faible = data.filter(d => d.etat === 'Prospect').length;
+
+                const ctx = document.getElementById('chart-previsionnel').getContext('2d');
+                if (this.charts.previsionnel) this.charts.previsionnel.destroy();
+
+                this.charts.previsionnel = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Départs', 'Proba haute\n(RDV3/Validé)', 'Proba moyenne\n(RDV1/RDV2)', 'Proba faible\n(Prospect)'],
+                        datasets: [{
+                            label: 'Familles',
+                            data: [departs, haute, moyenne, faible],
+                            backgroundColor: ['#dc354599', '#28a74599', '#ffc10799', '#adb5bd99'],
+                            borderColor: ['#dc3545', '#28a745', '#ffc107', '#adb5bd'],
+                            borderWidth: 2,
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(ctx) { return `${ctx.parsed.y} famille(s)`; }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: { grid: { display: false } },
+                            y: { beginAtZero: true, ticks: { stepSize: 1 } }
+                        }
+                    }
+                });
+            }
+
+            renderSourcesChart() {
+                const data = this.filteredData.filter(d => !CLOSED_STATES.includes(d.etat));
+                const sourceCounts = countByField(data, 'source');
+                const labels = Object.keys(sourceCounts).sort((a, b) => sourceCounts[b] - sourceCounts[a]);
+                const values = labels.map(l => sourceCounts[l]);
+                const palette = ['#4C72B0', '#DD8452', '#55A868', '#C44E52', '#8172B3', '#937860', '#DA8BC3'];
+
+                const ctx = document.getElementById('chart-sources').getContext('2d');
+                if (this.charts.sources) this.charts.sources.destroy();
+
+                this.charts.sources = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            data: values,
+                            backgroundColor: palette.slice(0, labels.length).map(c => c + 'CC'),
+                            borderColor: '#ffffff',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '55%',
+                        plugins: {
+                            legend: { position: 'bottom', labels: { usePointStyle: true, padding: 12, font: { size: 11 } } },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(ctx) {
+                                        const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                                        const pct = ((ctx.parsed / total) * 100).toFixed(0);
+                                        return `${ctx.label}: ${ctx.parsed} (${pct}%)`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            renderTimelineChart() {
+                const data = this.rawData; // always use full data for timeline
+                const now = new Date();
+                const startMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+                const endMonth = new Date(NEXT_RENTREE, 8, 1); // septembre de la prochaine rentrée
+
+                // Generate monthly labels
+                const months = [];
+                let cursor = new Date(startMonth);
+                while (cursor <= endMonth) {
+                    months.push(new Date(cursor));
+                    cursor.setMonth(cursor.getMonth() + 1);
+                }
+                const labels = months.map(m =>
+                    m.toLocaleDateString('fr-FR', { month: 'short', year: '2-digit' })
+                );
+
+                // Departure month: Sept of (birthYear + 3)
+                function departureDate(ddn) {
+                    if (!ddn) return null;
+                    const by = new Date(ddn).getFullYear();
+                    return new Date(by + 3, 8, 1); // 1er sept
+                }
+
+                // For each month, compute stacked values
+                const actifs = [];      // Integres/En adaptation still present
+                const hauteProba = [];  // RDV3/Valide entering at adaptationSouhaitee
+                const moyenneProba = []; // RDV1/RDV2
+                const faibleProba = []; // Prospect
+
+                const activeChildren = data.filter(d => ACTIVE_STATES.includes(d.etat));
+                const rdv3Valide = data.filter(d => ['RDV 3', 'Validé'].includes(d.etat));
+                const rdv12 = data.filter(d => ['RDV 1', 'RDV 2'].includes(d.etat));
+                const prospects = data.filter(d => d.etat === 'Prospect');
+
+                months.forEach(month => {
+                    const monthEnd = new Date(month.getFullYear(), month.getMonth() + 1, 0);
+
+                    // Active children: present if they haven't departed yet
+                    const act = activeChildren.filter(d => {
+                        const dep = departureDate(d.ddn);
+                        return !dep || dep > month;
+                    }).length;
+                    actifs.push(act);
+
+                    // Pipeline: count if adaptationSouhaitee <= this month
+                    function countEntered(list) {
+                        return list.filter(d => {
+                            if (!d.adaptationSouhaitee) return false;
+                            return new Date(d.adaptationSouhaitee) <= monthEnd;
+                        }).length;
+                    }
+
+                    hauteProba.push(countEntered(rdv3Valide));
+                    moyenneProba.push(countEntered(rdv12));
+                    faibleProba.push(countEntered(prospects));
+                });
+
+                const ctx = document.getElementById('chart-timeline').getContext('2d');
+                if (this.charts.timeline) this.charts.timeline.destroy();
+
+                this.charts.timeline = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [
+                            {
+                                label: 'Intégrés / En adaptation',
+                                data: actifs,
+                                backgroundColor: '#28a74540',
+                                borderColor: '#28a745',
+                                borderWidth: 2,
+                                fill: true,
+                                tension: 0.3,
+                                pointRadius: 3,
+                                order: 4
+                            },
+                            {
+                                label: 'Haute proba (RDV3/Validé)',
+                                data: hauteProba.map((v, i) => actifs[i] + v),
+                                backgroundColor: '#20c99740',
+                                borderColor: '#20c997',
+                                borderWidth: 2,
+                                fill: '-1',
+                                tension: 0.3,
+                                pointRadius: 3,
+                                order: 3
+                            },
+                            {
+                                label: 'Moyenne proba (RDV1/2)',
+                                data: moyenneProba.map((v, i) => actifs[i] + hauteProba[i] + v),
+                                backgroundColor: '#ffc10730',
+                                borderColor: '#ffc107',
+                                borderWidth: 2,
+                                fill: '-1',
+                                tension: 0.3,
+                                pointRadius: 3,
+                                order: 2
+                            },
+                            {
+                                label: 'Faible proba (Prospect)',
+                                data: faibleProba.map((v, i) => actifs[i] + hauteProba[i] + moyenneProba[i] + v),
+                                backgroundColor: '#adb5bd20',
+                                borderColor: '#adb5bd',
+                                borderWidth: 1,
+                                borderDash: [5, 5],
+                                fill: '-1',
+                                tension: 0.3,
+                                pointRadius: 2,
+                                order: 1
+                            },
+                            {
+                                label: 'Capacité nominale',
+                                data: months.map(() => this.capacity),
+                                borderColor: '#dc3545',
+                                borderWidth: 2,
+                                borderDash: [8, 4],
+                                pointRadius: 0,
+                                fill: false,
+                                order: 0
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: { mode: 'index', intersect: false },
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { usePointStyle: true, padding: 14, font: { size: 11 } }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(ctx) {
+                                        return `${ctx.dataset.label}: ${ctx.parsed.y}`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: { grid: { display: false } },
+                            y: {
+                                beginAtZero: true,
+                                max: Math.max(this.capacity + 5, 25),
+                                ticks: { stepSize: 2 }
+                            }
+                        }
+                    }
+                });
+            }
+
+            renderTable() {
+                const container = document.getElementById('table-container');
+                const data = [...this.filteredData];
+
+                if (this.sortCol) {
+                    data.sort((a, b) => {
+                        let va = a[this.sortCol] || '';
+                        let vb = b[this.sortCol] || '';
+                        if (typeof va === 'string') va = va.toLowerCase();
+                        if (typeof vb === 'string') vb = vb.toLowerCase();
+                        const cmp = va < vb ? -1 : va > vb ? 1 : 0;
+                        return this.sortDir === 'asc' ? cmp : -cmp;
+                    });
+                }
+
+                const columns = [
+                    { field: 'enfant', label: 'Enfant' },
+                    { field: 'famille', label: 'Famille' },
+                    { field: 'etat', label: 'État' },
+                    { field: 'ddn', label: 'DDN' },
+                    { field: 'source', label: 'Source' },
+                    { field: 'prochaineAction', label: 'Prochaine action' }
+                ];
+
+                let html = '<table class="data-table"><thead><tr>';
+                columns.forEach(col => {
+                    const arrow = this.sortCol === col.field
+                        ? (this.sortDir === 'asc' ? ' ▲' : ' ▼') : '';
+                    html += `<th data-field="${col.field}">${col.label}${arrow}</th>`;
+                });
+                html += '</tr></thead><tbody>';
+
+                data.forEach(row => {
+                    html += '<tr>';
+                    columns.forEach(col => {
+                        const brut = row[col.field] || '';
+                        // Échapper les valeurs venues d'Airtable : un champ saisi par une famille
+                        // ne doit jamais être interprété comme du HTML.
+                        let val = String(brut).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+                        if (col.field === 'etat') {
+                            const cls = STATE_BADGE_CLASS[brut] || '';
+                            val = `<span class="badge ${cls}">${val}</span>`;
+                        }
+                        if (col.field === 'ddn' && val) {
+                            const age = ageInMonths(val);
+                            val = `${val} (${age}m)`;
+                        }
+                        html += `<td>${val}</td>`;
+                    });
+                    html += '</tr>';
+                });
+
+                html += '</tbody></table>';
+                container.innerHTML = html;
+
+                // Bind sort handlers
+                container.querySelectorAll('th').forEach(th => {
+                    th.addEventListener('click', () => {
+                        const field = th.dataset.field;
+                        if (this.sortCol === field) {
+                            this.sortDir = this.sortDir === 'asc' ? 'desc' : 'asc';
+                        } else {
+                            this.sortCol = field;
+                            this.sortDir = 'asc';
+                        }
+                        this.renderTable();
+                    });
+                });
+            }
+        }
+
+        // ===== INIT =====
+        const dashboard = new Dashboard(DATA, CAPACITY);
+    </script>
+</body>
+</html>
