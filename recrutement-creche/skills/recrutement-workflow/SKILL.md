@@ -211,18 +211,24 @@ Analyse détaillée d'une famille demandée : ajouter le résultat en **commenta
 
 ## Modèles de mails
 
-Les modèles sont dans la table des modèles (`{{airtable.table_templates}}`), champs `Objet` et `Corps`. Toujours
-**relire le modèle dans Airtable** avant de rédiger, jamais une version mémorisée.
+Les modèles sont dans la table des modèles (`{{airtable.table_templates}}`), champs `Objet` et `Corps`. Chaque
+modèle se retrouve par la clé `modeles.*` des paramètres (valeur : son `Nom du template` exact, qui peut différer
+du nom standard si la crèche avait déjà ses modèles).
 
-| Étape | Modèle | Usage |
+**Règle de priorité.** Le modèle de la base Airtable fait toujours foi. Le relire dans Airtable à chaque
+rédaction, jamais une version mémorisée. Le texte de repli du plugin ne sert que si le modèle est introuvable :
+l'assistant le dit alors explicitement et propose de refaire le rapprochement des modèles (skill `configuration`)
+ou d'ajouter le modèle.
+
+| Étape | Modèle (clé) | Usage |
 |---|---|---|
-| Premier contact | Mail RDV 1 (premier contact) | Présentation, process en 3 étapes, demande d'infos |
-| RDV 1 | Confirmation RDV 1 | Date, heure, lien de visio, documents |
-| RDV 2 | Mail réservation RDV 2 | Lien de réservation `{{rdv.lien_reservation_rdv2}}` |
-| RDV 2 | Confirmation RDV 2 | Horaire, adresse, consignes pratiques |
+| Premier contact | {{modeles.premier_contact}} | Présentation, process en 3 étapes, demande d'infos |
+| RDV 1 | {{modeles.confirmation_rdv1}} | Date, heure, lien de visio, documents |
+| RDV 2 | {{modeles.reservation_rdv2}} | Lien de réservation `{{rdv.lien_reservation_rdv2}}` |
+| RDV 2 | {{modeles.confirmation_rdv2}} | Horaire, adresse, consignes pratiques |
 | RDV 2 vers RDV 3 | Aucun modèle | Mail de transition, voir ci-dessous |
-| RDV 3 | Confirmation RDV 3 | Date, lien, participants (mail groupé possible) |
-| Inscription | Mail confirmation inscription | Documents, modalités, planning |
+| RDV 3 | {{modeles.confirmation_rdv3}} | Date, lien, participants (mail groupé possible) |
+| Inscription | {{modeles.confirmation_inscription}} | Documents, modalités, planning |
 
 Règles d'adaptation :
 
@@ -270,7 +276,7 @@ Règles d'adaptation :
 6. Un créneau choisi sur l'outil de réservation peut être **en attente de validation** et absent de l'agenda :
    chercher aussi les notifications « attend votre validation » avant de dire que la famille n'a pas réservé.
 
-Confirmation du RDV 2 : reprendre les consignes pratiques du modèle « Confirmation RDV 2 » de la table des
+Confirmation du RDV 2 : reprendre les consignes pratiques du modèle `{{modeles.confirmation_rdv2}}` de la table des
 modèles, qui contient les consignes propres aux locaux de la crèche. Ne pas les recopier de mémoire.
 
 ### Après le RDV 2 : annonce du RDV 3

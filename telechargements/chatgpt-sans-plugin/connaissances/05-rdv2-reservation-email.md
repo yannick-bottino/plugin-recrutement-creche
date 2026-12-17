@@ -14,7 +14,7 @@ Le plugin rédige le mail, le présente dans la conversation et crée le brouill
 
 ## Modèle de mail
 
-Le modèle « Mail réservation RDV 2 » est stocké dans la table des modèles de mails de la base de recrutement (`{{airtable.table_templates}}`). S'il est introuvable, utiliser le texte ci-dessous.
+Le modèle `{{modeles.reservation_rdv2}}` est stocké dans la table des modèles de mails de la base de recrutement (`{{airtable.table_templates}}`). Le modèle de la base fait toujours foi : le relire à chaque rédaction. Le texte ci-dessous est un repli, utilisé seulement si le modèle est introuvable ; dire alors explicitement que le modèle n'a pas été trouvé et proposer de refaire le rapprochement des modèles (skill `configuration`) ou d'ajouter le modèle.
 
 **Objet :** `RDV 2 - Créneau d'observation à la crèche`
 
@@ -51,7 +51,7 @@ Le lien est toujours `{{rdv.lien_reservation_rdv2}}`. Ne jamais le modifier.
 3. Passer la checklist pré-envoi du skill recrutement-workflow, puis présenter le texte à {{responsable.prenom}}.
 4. Créer un **brouillon de réponse dans le fil Gmail** de la famille, depuis l'adresse `{{emails.recrutement}}`. Ne pas l'envoyer avant l'accord explicite (« envoie »).
 5. Mettre à jour la fiche Airtable (lire la valeur actuelle, concaténer, puis écrire, car une écriture remplace tout le champ) :
-   - `Prochaine action` : « Mail réservation RDV 2 préparé le [date]. En attente du choix de créneau. »
+   - `Prochaine action` : « Mail de réservation du RDV 2 préparé le [date]. En attente du choix de créneau. »
    - `Notes famille` : ajouter un bloc daté.
    - `Retour RDV 1` : « OK » si ce n'est pas déjà fait.
 6. Ajouter au mail le libellé `{{gmail.libelle_candidats}}`.

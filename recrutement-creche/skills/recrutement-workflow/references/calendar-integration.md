@@ -25,7 +25,7 @@ Les rendez-vous de recrutement se créent dans l'agenda partagé `{{calendrier.i
 - Pas de lien de visio : le rendez-vous a lieu à `{{creche.adresse}}`.
 - Titre : `RDV2 - Présence à la crèche - Léo (Camille/Sami)`.
 - Horaires : {{rdv.horaire_observation}}, en semaine, sauf autre créneau proposé par l'outil de réservation en ligne.
-- Description : les consignes pratiques du modèle de mail « Confirmation RDV 2 » (table des modèles).
+- Description : les consignes pratiques du modèle de mail `{{modeles.confirmation_rdv2}}` (table des modèles).
 - Jamais le {{direction.jour_absence}} (voir `references/calendrier-creche.md`).
 
 ## RDV 3 (visio de validation avec une professionnelle)

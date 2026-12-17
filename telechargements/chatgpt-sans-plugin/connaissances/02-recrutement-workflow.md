@@ -208,18 +208,24 @@ Analyse détaillée d'une famille demandée : ajouter le résultat en **commenta
 
 ## Modèles de mails
 
-Les modèles sont dans la table des modèles (`{{airtable.table_templates}}`), champs `Objet` et `Corps`. Toujours
-**relire le modèle dans Airtable** avant de rédiger, jamais une version mémorisée.
+Les modèles sont dans la table des modèles (`{{airtable.table_templates}}`), champs `Objet` et `Corps`. Chaque
+modèle se retrouve par la clé `modeles.*` des paramètres (valeur : son `Nom du template` exact, qui peut différer
+du nom standard si la crèche avait déjà ses modèles).
 
-| Étape | Modèle | Usage |
+**Règle de priorité.** Le modèle de la base Airtable fait toujours foi. Le relire dans Airtable à chaque
+rédaction, jamais une version mémorisée. Le texte de repli du plugin ne sert que si le modèle est introuvable :
+l'assistant le dit alors explicitement et propose de refaire le rapprochement des modèles (skill `configuration`)
+ou d'ajouter le modèle.
+
+| Étape | Modèle (clé) | Usage |
 |---|---|---|
-| Premier contact | Mail RDV 1 (premier contact) | Présentation, process en 3 étapes, demande d'infos |
-| RDV 1 | Confirmation RDV 1 | Date, heure, lien de visio, documents |
-| RDV 2 | Mail réservation RDV 2 | Lien de réservation `{{rdv.lien_reservation_rdv2}}` |
-| RDV 2 | Confirmation RDV 2 | Horaire, adresse, consignes pratiques |
+| Premier contact | {{modeles.premier_contact}} | Présentation, process en 3 étapes, demande d'infos |
+| RDV 1 | {{modeles.confirmation_rdv1}} | Date, heure, lien de visio, documents |
+| RDV 2 | {{modeles.reservation_rdv2}} | Lien de réservation `{{rdv.lien_reservation_rdv2}}` |
+| RDV 2 | {{modeles.confirmation_rdv2}} | Horaire, adresse, consignes pratiques |
 | RDV 2 vers RDV 3 | Aucun modèle | Mail de transition, voir ci-dessous |
-| RDV 3 | Confirmation RDV 3 | Date, lien, participants (mail groupé possible) |
-| Inscription | Mail confirmation inscription | Documents, modalités, planning |
+| RDV 3 | {{modeles.confirmation_rdv3}} | Date, lien, participants (mail groupé possible) |
+| Inscription | {{modeles.confirmation_inscription}} | Documents, modalités, planning |
 
 Règles d'adaptation :
 
@@ -267,7 +273,7 @@ Règles d'adaptation :
 6. Un créneau choisi sur l'outil de réservation peut être **en attente de validation** et absent de l'agenda :
    chercher aussi les notifications « attend votre validation » avant de dire que la famille n'a pas réservé.
 
-Confirmation du RDV 2 : reprendre les consignes pratiques du modèle « Confirmation RDV 2 » de la table des
+Confirmation du RDV 2 : reprendre les consignes pratiques du modèle `{{modeles.confirmation_rdv2}}` de la table des
 modèles, qui contient les consignes propres aux locaux de la crèche. Ne pas les recopier de mémoire.
 
 ### Après le RDV 2 : annonce du RDV 3
@@ -611,7 +617,7 @@ Une ligne = un modèle de mail. Le plugin retrouve un modèle par son `Nom du te
 | Objet | Texte sur une ligne | Objet du mail |
 | Corps | Texte multiligne | Corps du mail avec ses variables |
 
-Modèles à créer (les noms sont ceux que le plugin cherche) :
+Modèles à créer (noms standard utilisés à la création ; le plugin retrouve chaque modèle par la clé `modeles.*` des paramètres, qui peut porter un autre nom si la crèche avait déjà ses modèles) :
 
 | Nom du template | Étape liée | Usage |
 |---|---|---|
@@ -749,7 +755,7 @@ Les rendez-vous de recrutement se créent dans l'agenda partagé `{{calendrier.i
 - Pas de lien de visio : le rendez-vous a lieu à `{{creche.adresse}}`.
 - Titre : `RDV2 - Présence à la crèche - Léo (Camille/Sami)`.
 - Horaires : {{rdv.horaire_observation}}, en semaine, sauf autre créneau proposé par l'outil de réservation en ligne.
-- Description : les consignes pratiques du modèle de mail « Confirmation RDV 2 » (table des modèles).
+- Description : les consignes pratiques du modèle de mail `{{modeles.confirmation_rdv2}}` (table des modèles).
 - Jamais le {{direction.jour_absence}} (voir `references/calendrier-creche.md`).
 
 ## RDV 3 (visio de validation avec une professionnelle)
@@ -1681,7 +1687,7 @@ Cas type : envoyer une nouvelle version d'un document (fiche d'autorisation, rè
 
 ## Réponse de premier contact (RDV 1) : reprendre le modèle, jamais le paraphraser
 
-- Le mail de premier contact reprend le **texte intégral** du modèle « Mail RDV 1 (premier contact) » de la table `Templates Mails` (`{{airtable.table_templates}}`) : la présentation, l'âge minimum et la méthode pédagogique, les **3 étapes en puces**, le lien du dépliant, le bloc « informations à (re)préciser ».
+- Le mail de premier contact reprend le **texte intégral** du modèle `{{modeles.premier_contact}}` de la table des modèles (`{{airtable.table_templates}}`) : la présentation, l'âge minimum et la méthode pédagogique, les **3 étapes en puces**, le lien du dépliant, le bloc « informations à (re)préciser ».
 - Structure attendue : présentation (« Je m'appelle {{responsable.prenom}} et je suis {{responsable.fonction}}... »), âge minimum (`{{creche.age_minimum}}`) et méthode pédagogique, les 3 étapes détaillées (durées, présence obligatoire des deux parents, créneau du RDV 2), lien du dépliant (`{{drive.depliant}}`), demande des informations pour l'inscription au RDV 1 (naissance de l'enfant, date d'inscription, professions, coordonnées). Pour une famille en préinscription (futur parent, entrée dans plus de 12 mois), c'est ce modèle complet qui s'applique, pas une réponse courte.
 - Seules les mentions datées sont adaptées : la promo visée (« Notre recrutement pour la rentrée AAAA n'est pas encore ouvert ») et l'absence de créneau (« aucune date n'est fixée pour l'instant, je vous préviendrai dès qu'un créneau sera programmé », qui remplace la période indiquée dans le modèle).
 - Quand l'enfant n'est pas encore né, ajouter : « Date de naissance (ou date prévue) et prénom de votre enfant ».
@@ -1743,7 +1749,7 @@ Quand la trésorerie (`{{emails.tresorerie}}`) ou la vice-trésorerie (`{{emails
 
 ## Réponse à une préinscription
 
-Pour une famille qui écrit en préinscription (futur parent, entrée à plus de 12 mois), la réponse s'appuie sur le modèle « Mail RDV 1 (premier contact) » de la table `Templates Mails`, pas sur une version courte : structure complète (présentation, âge minimum et méthode pédagogique, 3 étapes détaillées avec durées et présence des deux parents, lien du dépliant, demande des informations d'inscription), adaptée à la promo visée, sans inventer de date de RDV 1. Règle complète : `references/mails-diffusion-familles.md`.
+Pour une famille qui écrit en préinscription (futur parent, entrée à plus de 12 mois), la réponse s'appuie sur le modèle `{{modeles.premier_contact}}` de la table des modèles, pas sur une version courte : structure complète (présentation, âge minimum et méthode pédagogique, 3 étapes détaillées avec durées et présence des deux parents, lien du dépliant, demande des informations d'inscription), adaptée à la promo visée, sans inventer de date de RDV 1. Règle complète : `references/mails-diffusion-familles.md`.
 
 ## Mettre à jour le suivi des pièces
 
@@ -2258,7 +2264,7 @@ Cas : famille déjà passée par les RDV 1, 2 et 3 (accord de principe après le
 
 ## Mail de confirmation à la famille (depuis `{{emails.recrutement}}`)
 
-Reprendre les éléments pratiques du modèle « Confirmation RDV 2 » de la table `Templates Mails` (`{{airtable.table_templates}}`) :
+Reprendre les éléments pratiques du modèle `{{modeles.confirmation_rdv2}}` de la table des modèles (`{{airtable.table_templates}}`) :
 
 - le créneau d'observation, l'adresse `{{creche.adresse}}` et le téléphone `{{creche.telephone}}` ;
 - les consignes pratiques d'arrivée et de déroulé, telles qu'elles figurent dans le modèle : ne pas les recopier de mémoire.
@@ -2626,7 +2632,7 @@ Le mail reste non lu et sans libellé `{{gmail.libelle_candidats}}` jusqu'à l'e
 
 ### Premier contact : le modèle, l'objet, les pièces jointes
 
-- **Objet vague** (« Info ») ou **vide** : répondre avec l'objet du modèle « Mail RDV 1 (premier contact) » (`{{creche.nom}} : informations et processus de recrutement`), jamais `Re: Info`. Un objet explicite aide aussi à retrouver le fil. Le fil garde son regroupement.
+- **Objet vague** (« Info ») ou **vide** : répondre avec l'objet du modèle `{{modeles.premier_contact}}` (`{{creche.nom}} : informations et processus de recrutement`), jamais `Re: Info`. Un objet explicite aide aussi à retrouver le fil. Le fil garde son regroupement.
 - **Reprendre le modèle VERBATIM**, pas une reformulation : sa liste à puces des trois étapes, la mention d'âge minimum et de méthode pédagogique, la demande d'informations, le lien du dépliant. Ne changer que les éléments **datés** (promo visée, absence de créneau RDV 1) et la salutation. Réécrire en prose « équivalente » est un refus, même si le fond est bon. Quand le brouillon est présenté, dire explicitement ce qui a été adapté (« texte du modèle, seules les deux mentions datées sont changées »).
 - **Vérifier l'agenda avant d'écrire** : si aucune session de RDV 1 n'est programmée dans les 6 prochaines semaines, remplacer la phrase du modèle sur le prochain RDV 1 par « aucune session n'est programmée à ce jour, je vous préviens dès qu'un créneau est fixé ». Rester cohérent avec la formulation déjà utilisée dans les autres fiches.
 - **La visite demandée n'est pas le RDV 1.** Beaucoup de familles demandent « visiter la crèche » : la visite correspond au **RDV 2 d'observation** (1 h, les deux parents avec l'enfant) et vient donc **après la naissance** pour des futurs parents. Le dire dans le corps du mail, sans en faire une option séparée ni promettre une visite.

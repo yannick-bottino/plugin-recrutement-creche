@@ -2,7 +2,7 @@
 
 Ces six modèles sont ajoutés dans la table `{{airtable.table_templates}}` (Templates Mails) de la nouvelle
 crèche : un enregistrement par modèle, avec les champs `Nom du template`, `Étape liée`, `Objet` et `Corps`.
-Copier le texte du bloc `text` tel quel dans `Corps`.
+Copier le texte du bloc `text` tel quel dans `Corps`. Les noms ci-dessous sont les noms standard utilisés à la création : le plugin retrouve chaque modèle par la clé `modeles.*` des paramètres, qui peut porter un autre nom si la crèche avait déjà ses modèles.
 
 Notes pour l'assistant :
 

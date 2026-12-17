@@ -51,17 +51,17 @@ Même nom de famille avec un autre prénom d'enfant : signaler « fratrie potent
 
 ## Étape 4. Charger le modèle de mail
 
-Lire dans la table des modèles de mails la ligne dont `Nom du template` correspond :
+Lire dans la table des modèles de mails la ligne dont `Nom du template` vaut la valeur de la clé indiquée (le modèle de la base fait foi, voir le skill `recrutement-workflow`, section « Modèles de mails ») :
 
 | Type | Nom du template |
 |------|-----------------|
-| `nouvelle_demande` | Mail RDV 1 (premier contact) |
-| `reponse_rdv1` | Confirmation RDV 1 |
-| `reponse_rdv2` | Confirmation RDV 2 |
-| `reponse_rdv3` | Confirmation RDV 3 |
+| `nouvelle_demande` | {{modeles.premier_contact}} |
+| `reponse_rdv1` | {{modeles.confirmation_rdv1}} |
+| `reponse_rdv2` | {{modeles.confirmation_rdv2}} |
+| `reponse_rdv3` | {{modeles.confirmation_rdv3}} |
 | `question_generale` | Pas de modèle : réponse libre et pertinente |
 
-Utiliser les champs `Corps` et `Objet`. Si aucun modèle n'est trouvé, rédiger un texte libre cohérent et le signaler dans le résumé.
+Utiliser les champs `Corps` et `Objet`. Si aucun modèle n'est trouvé, rédiger un texte libre cohérent, le signaler dans le résumé et proposer de refaire le rapprochement des modèles (skill `configuration`) ou d'ajouter le modèle.
 
 ## Étape 5. Adapter le modèle
 

@@ -20,7 +20,7 @@ Quand la trésorerie (`{{emails.tresorerie}}`) ou la vice-trésorerie (`{{emails
 
 ## Réponse à une préinscription
 
-Pour une famille qui écrit en préinscription (futur parent, entrée à plus de 12 mois), la réponse s'appuie sur le modèle « Mail RDV 1 (premier contact) » de la table `Templates Mails`, pas sur une version courte : structure complète (présentation, âge minimum et méthode pédagogique, 3 étapes détaillées avec durées et présence des deux parents, lien du dépliant, demande des informations d'inscription), adaptée à la promo visée, sans inventer de date de RDV 1. Règle complète : `references/mails-diffusion-familles.md`.
+Pour une famille qui écrit en préinscription (futur parent, entrée à plus de 12 mois), la réponse s'appuie sur le modèle `{{modeles.premier_contact}}` de la table des modèles, pas sur une version courte : structure complète (présentation, âge minimum et méthode pédagogique, 3 étapes détaillées avec durées et présence des deux parents, lien du dépliant, demande des informations d'inscription), adaptée à la promo visée, sans inventer de date de RDV 1. Règle complète : `references/mails-diffusion-familles.md`.
 
 ## Mettre à jour le suivi des pièces
 

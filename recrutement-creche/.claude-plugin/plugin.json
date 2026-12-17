@@ -1,6 +1,6 @@
 {
   "name": "recrutement-creche",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Recrutement des familles d'une crèche : traitement des mails, fiches Airtable, rendez-vous, dossiers d'inscription et suivi du pipeline. Se configure en conversation au premier lancement.",
   "author": {
     "name": "Contributeurs du projet plugin-recrutement-creche"
