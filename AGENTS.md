@@ -27,6 +27,8 @@ table Airtable `Paramètres`, lue au début de chaque tâche. Ce fichier sert à
 - Le plugin prépare des brouillons ; il n'envoie rien sans accord explicite.
 - Pas de tiret cadratin ni demi-cadratin.
 - Monter la version dans les deux manifestes et le catalogue Claude à chaque publication.
+- Contribuer : travailler sur une branche et ouvrir une pull request, jamais de push direct sur `main` ; voir
+  `CONTRIBUER.md`.
 
 ## Commandes
 
@@ -34,6 +36,8 @@ table Airtable `Paramètres`, lue au début de chaque tâche. Ce fichier sert à
 - Après toute modification de `recrutement-creche/` : `python outils/construire.py` (le test
   `test_telechargements_a_jour` échoue sinon).
 - Validation Claude : `claude plugin validate .` et `claude plugin validate recrutement-creche`.
+- Fork sous une autre adresse : `python outils/renommer_depot.py proprietaire/depot` (option `--simuler` pour voir
+  sans écrire).
 
 ## Formats cibles
 

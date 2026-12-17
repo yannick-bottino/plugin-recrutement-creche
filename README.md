@@ -1,6 +1,10 @@
-# Plugin « Recrutement crèche » pour Claude et ChatGPT
+# Plugin « Recrutement crèche » de la Crèche Balustrade, pour Claude et ChatGPT
 
-Un assistant pour la personne bénévole qui gère le recrutement des familles d'une crèche associative.
+Ce plugin a été conçu pour la **Crèche Balustrade**, une crèche associative. C'est l'outil de la personne
+bénévole qui y gère le recrutement des familles, et il se transmet d'un bénévole à l'autre.
+
+Le plugin lui-même ne contient aucune donnée de la crèche : son nom, ses adresses et ses horaires sont demandés à la
+configuration. Toute autre crèche peut donc l'installer et le configurer pour elle-même.
 
 Il lit les mails de recrutement, tient à jour la fiche de chaque famille dans Airtable, prépare les réponses dans
 Gmail, vérifie et range les dossiers d'inscription dans Google Drive, et dit où en est chaque famille (RDV 1, 2 et
@@ -413,12 +417,17 @@ des modèles, jamais de donnée de famille.
 
 ## Contribuer
 
-Voir `CLAUDE.md` (même contenu dans `AGENTS.md`) et `docs/CONVENTIONS-MODELE.md`. Tests :
+Vous voulez améliorer le plugin, corriger un modèle de mail ou l'adapter à votre crèche ? Le guide
+[CONTRIBUER.md](CONTRIBUER.md) explique comment le faire avec Claude ou Codex, sans connaissances techniques :
+travail sur une branche, pull request, vérification automatique, puis publication. Pour une copie
+indépendante, faites un fork et suivez la partie « Fork » du guide.
+
+Détails techniques : voir `CLAUDE.md` (même contenu dans `AGENTS.md`) et `docs/CONVENTIONS-MODELE.md`. Tests :
 `python -m pytest tests`. Après toute modification du dossier `recrutement-creche/`, reconstruire les fichiers
 à télécharger : `python outils/construire.py`.
 
 Publier une version : monter la version dans les deux manifestes et dans le catalogue Claude, reconstruire,
-puis pousser sur `main`. Les utilisateurs qui ont ajouté le catalogue la reçoivent par synchronisation ; ceux
+puis fusionner la pull request dans `main`. Les utilisateurs qui ont ajouté le catalogue la reçoivent par synchronisation ; ceux
 de ChatGPT doivent importer de nouveau le fichier.
 
 Les schémas sont dans `docs/visuels/`. Pour en modifier un, glissez le fichier `.excalidraw.svg` dans
@@ -426,7 +435,7 @@ excalidraw.com, modifiez-le, puis exportez-le en SVG avec l'option « Intégrer 
 
 ## Licence
 
-MIT.
+MIT. Plugin créé pour la Crèche Balustrade et partagé librement avec les autres crèches.
 
 Logos des schémas : Simple Icons (CC0) pour Claude, Gmail, Google Drive, Google Agenda, Airtable et GitHub ;
 Lobe Icons (licence MIT, copyright LobeHub) pour OpenAI et Codex. Ces marques appartiennent à leurs détenteurs

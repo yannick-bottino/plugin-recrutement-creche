@@ -1,0 +1,40 @@
+name: Vérifier
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    name: verifier
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer pytest
+        run: pip install pytest
+
+      - name: Tests
+        run: python -m pytest tests -q
+
+      - name: Fichiers à télécharger à jour
+        run: python outils/construire.py --verifier
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Valider le catalogue Claude
+        run: npx -y @anthropic-ai/claude-code plugin validate .
+
+      - name: Valider le plugin Claude
+        run: npx -y @anthropic-ai/claude-code plugin validate recrutement-creche

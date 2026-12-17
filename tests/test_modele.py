@@ -5,6 +5,8 @@ Lancer : python -m pytest tests
 Liste noire locale optionnelle : un fichier `.liste-noire.txt` à la racine (exclu du dépôt), un terme
 par ligne, lignes `#` ignorées. Chaque terme est cherché en mot entier, sans tenir compte de la casse, dans
 tous les fichiers suivis. On y met les noms réels à ne jamais publier, sans les écrire dans le dépôt.
+Une ligne `vitrine: Terme` autorise ce terme dans README.md seulement (nom de la crèche d'origine, par
+exemple) ; il reste interdit dans le plugin, l'archive et tous les autres fichiers.
 """
 from __future__ import annotations
 
@@ -213,9 +215,13 @@ MOTIFS_INTERDITS = {
 EMAILS_AUTORISES = re.compile(r"@(example\.(com|org|net|fr)|[a-z0-9-]+\.example\.(org|com))$", re.I)
 EXCLUS = {"recrutement-creche/.app.json", "tests/test_modele.py"}
 # L'adresse du dépôt public contient le compte GitHub de l'auteur : elle est retirée avant la liste noire.
-ADRESSE_DEPOT = re.compile(r"(github\.com|githubusercontent\.com)/[A-Za-z0-9_.-]+/plugin-recrutement-creche|"
-                           r"--marketplace [A-Za-z0-9_.-]+/plugin-recrutement-creche|"
-                           r"add [A-Za-z0-9_.-]+/plugin-recrutement-creche|[A-Za-z0-9_.-]+/plugin-recrutement-creche")
+def _nom_du_depot() -> str:
+    """Nom du dépôt, lu dans le champ repository du manifeste (il change dans un fork renommé)."""
+    url = lire_json(PLUGIN / ".claude-plugin" / "plugin.json")["repository"]
+    return re.search(r"github\.com/[A-Za-z0-9_.-]+/([A-Za-z0-9_.-]+?)(?:\.git)?/?$", url).group(1)
+
+
+ADRESSE_DEPOT = re.compile(r"[A-Za-z0-9_.-]+/" + re.escape(_nom_du_depot()))
 
 
 def test_aucun_motif_interdit():
@@ -246,7 +252,9 @@ def test_liste_noire_locale():
     chemin = RACINE / ".liste-noire.txt"
     if not chemin.exists():
         pytest.skip("pas de liste noire locale")
-    termes = [t.strip() for t in chemin.read_text(encoding="utf-8").splitlines() if t.strip() and not t.startswith("#")]
+    lignes = [t.strip() for t in chemin.read_text(encoding="utf-8").splitlines() if t.strip() and not t.startswith("#")]
+    vitrine = {t.split(":", 1)[1].strip() for t in lignes if t.lower().startswith("vitrine:")}
+    termes = [t.split(":", 1)[1].strip() if t.lower().startswith("vitrine:") else t for t in lignes]
     fichiers = [f for f in fichiers_suivis() if f != chemin]
     with zipfile.ZipFile(RACINE / "telechargements" / "recrutement-creche.plugin") as z:
         contenus = {f"archive:{n}": z.read(n).decode("utf-8", "ignore") for n in z.namelist()}
@@ -255,6 +263,28 @@ def test_liste_noire_locale():
     for nom, texte in contenus.items():
         texte = ADRESSE_DEPOT.sub("", texte)
         for terme in termes:
+            if terme in vitrine and nom == "README.md":
+                continue
             if re.search(r"(?<!\w)" + re.escape(terme) + r"(?!\w)", texte, re.I):
                 trouves.append(f"{nom} : {terme}")
     assert not trouves, "\n".join(trouves)
+
+
+# ---------------------------------------------------------------- renommage du dépôt (fork)
+
+def test_renommage_en_simulation_ne_touche_a_rien():
+    avant = subprocess.run(["git", "status", "--porcelain"], cwd=RACINE, capture_output=True, text=True).stdout
+    sortie = subprocess.run([sys.executable, str(RACINE / "outils" / "renommer_depot.py"), "autre-proprio/autre-depot", "--simuler"],
+                            cwd=RACINE, capture_output=True, text=True)
+    assert sortie.returncode == 0, sortie.stdout + sortie.stderr
+    for fichier in ("README.md", "recrutement-creche/.claude-plugin/plugin.json", "recrutement-creche/.codex-plugin/plugin.json"):
+        assert re.search(re.escape(fichier) + r" : [1-9]\d* occurrence", sortie.stdout), fichier
+    assert "rien n'a été écrit" in sortie.stdout
+    apres = subprocess.run(["git", "status", "--porcelain"], cwd=RACINE, capture_output=True, text=True).stdout
+    assert avant == apres
+
+
+def test_renommage_refuse_un_format_invalide():
+    sortie = subprocess.run([sys.executable, str(RACINE / "outils" / "renommer_depot.py"), "pas-valide", "--simuler"],
+                            cwd=RACINE, capture_output=True, text=True)
+    assert sortie.returncode != 0
