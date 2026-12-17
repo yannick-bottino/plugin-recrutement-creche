@@ -40,28 +40,7 @@ Vous parlez à votre assistant (Claude ou ChatGPT). Le plugin lui donne les règ
 utilise ensuite vos propres comptes Gmail, Google Drive, Google Agenda et Airtable, grâce aux connecteurs
 officiels de Claude et de ChatGPT.
 
-```mermaid
-flowchart LR
-    P["La personne responsable"]
-    A["Assistant<br/>Claude ou ChatGPT"]
-    PL["Plugin Recrutement crèche<br/>règles, modèles, vérifications"]
-    subgraph COMPTES["Vos comptes, via les connecteurs officiels"]
-        G["Gmail<br/>mails et brouillons"]
-        D["Google Drive<br/>dossiers des familles"]
-        C["Google Agenda<br/>rendez-vous"]
-        subgraph AT["Airtable, base de recrutement"]
-            TP["Table Paramètres<br/>la configuration"]
-            TF["Table Familles<br/>une fiche par famille"]
-        end
-    end
-    P <-->|"conversation"| A
-    PL -->|"instructions"| A
-    A <--> G
-    A <--> D
-    A <--> C
-    A <--> TP
-    A <--> TF
-```
+![Schéma d'architecture : la personne dialogue avec l'assistant, le plugin lui donne ses instructions, et l'assistant travaille avec Gmail, Google Drive, Google Agenda et les tables Paramètres et Familles d'Airtable.](docs/visuels/01-architecture.excalidraw.svg)
 
 Ce dépôt ne fait que fournir les instructions. **Aucune donnée de famille ne passe par lui** : tout reste dans
 vos comptes.
@@ -70,23 +49,7 @@ vos comptes.
 
 Le plus simple : copier la phrase du début dans votre assistant. Voici ce qui se passe ensuite.
 
-```mermaid
-flowchart TD
-    S["Vous copiez la phrase dans Claude ou ChatGPT"] --> L["L'assistant lit INSTALLER.md<br/>dans ce dépôt"]
-    L --> Q{"Quelle application ?"}
-    Q -->|"Claude Code"| CC["Claude installe le plugin<br/>après votre accord"]
-    Q -->|"Codex"| CX["Codex ajoute le catalogue,<br/>vous cliquez sur Installer"]
-    Q -->|"Application Claude ou Cowork"| CW["Vous importez le fichier .plugin<br/>l'assistant vous indique où"]
-    Q -->|"ChatGPT avec plugins"| GP["Vous importez le fichier .zip<br/>et autorisez les connecteurs"]
-    Q -->|"ChatGPT sans plugins"| GS["Vous créez un projet<br/>et y déposez les fichiers fournis"]
-    CC --> N["Nouvelle conversation"]
-    CX --> N
-    CW --> N
-    GP --> N
-    GS --> N
-    N --> CF["Vous écrivez<br/>lance la configuration"]
-    CF --> OK["Le plugin est prêt"]
-```
+![Schéma d'installation : on copie la phrase dans l'assistant, qui lit INSTALLER.md puis oriente selon l'application (Claude Code, Codex, application Claude ou Cowork, ChatGPT avec ou sans plugins) jusqu'à la configuration et au plugin prêt.](docs/visuels/02-installation.excalidraw.svg)
 
 | Application | Ce qui se passe |
 |---|---|
@@ -105,32 +68,7 @@ l'explique au moment voulu. Aucune clé Google à créer.
 Au premier lancement, l'assistant configure tout en conversation. Vous pouvez répondre « je ne sais pas » à
 n'importe quelle question : la valeur sera demandée plus tard, au moment où elle servira.
 
-```mermaid
-sequenceDiagram
-    actor P as La personne
-    participant A as Assistant
-    participant AT as Airtable
-    participant GD as Gmail, Drive, Agenda
-    A->>P: Annonce le déroulé en trois lignes
-    A->>GD: Étape 1, vérifie que les connecteurs répondent
-    A->>AT: Étape 2, cherche la base de recrutement
-    alt Aucune base trouvée
-        A->>P: Propose de créer la base et ses tables
-        P->>A: Donne son accord
-        A->>AT: Crée Familles, Templates Mails et Paramètres
-    end
-    loop Étape 3, un bloc de questions à la fois
-        A->>P: Pose les questions du bloc
-        P->>A: Répond, même en partie
-        A->>P: Reformule et demande un oui
-    end
-    A->>P: Étape 4, propose libellés Gmail, dossiers Drive, agenda
-    P->>A: Donne son accord
-    A->>GD: Crée ou réutilise ce qui est validé
-    A->>AT: Étape 5, écrit une ligne par paramètre
-    A->>AT: Relit la table
-    A->>P: Récapitulatif, test à blanc sans rien envoyer
-```
+![Frise du paramétrage en cinq étapes entre la personne, l'assistant, Airtable et Gmail, Drive, Agenda, avec la création de la base si elle est absente et une boucle de questions par blocs.](docs/visuels/03-parametrage.excalidraw.svg)
 
 L'assistant demande votre accord avant de créer quoi que ce soit, et ne supprime ni ne renomme jamais rien
 d'existant. Si une base de recrutement existe déjà, il la reconnaît et propose seulement d'ajouter ce qui manque.
@@ -154,19 +92,7 @@ réservation du RDV 2, confirmation d'inscription), après vous les avoir montr�
 Chaque famille avance dans un parcours à trois rendez-vous avant la validation. L'assistant tient la fiche à jour
 à chaque étape.
 
-```mermaid
-flowchart LR
-    PR["Prospect<br/>premier contact"] --> R1["RDV 1<br/>visio d'information"]
-    R1 --> R2["RDV 2<br/>observation à la crèche"]
-    R2 --> R3["RDV 3<br/>visio de décision"]
-    R3 --> V["Validé<br/>dossier d'inscription"]
-    V --> AD["En adaptation"]
-    AD --> I["Intégré"]
-    I --> AL["Alumni"]
-    R3 -->|"décision négative"| NR["Non retenu"]
-    X["À tout moment avant l'intégration"] -.->|"la famille renonce"| DE["Désisté"]
-    X -.->|"pause décidée"| SU["Suspendu"]
-```
+![Parcours d'une famille : de Prospect à Alumni en passant par trois rendez-vous, avec les sorties Non retenu, Désisté et Suspendu.](docs/visuels/04-parcours-famille.excalidraw.svg)
 
 | Étape | Ce qui se passe | Ce que prépare l'assistant |
 |---|---|---|
@@ -184,28 +110,7 @@ fiche en « Désisté ». Un silence n'est pas un abandon tant que la fenêtre d
 
 Vous parlez normalement. Voici le déroulé quand un mail arrive.
 
-```mermaid
-sequenceDiagram
-    actor P as La personne
-    participant A as Assistant
-    participant G as Gmail
-    participant AT as Airtable
-    P->>A: Traite le mail de la famille d'Adam
-    A->>G: Lit le fil entier
-    A->>AT: Cherche et lit la fiche de la famille
-    A->>A: Classe le mail, choisit le modèle, adapte le texte
-    A->>G: Crée le brouillon dans le fil
-    A->>P: Présente l'analyse et le texte complet
-    alt Vous corrigez
-        P->>A: Change cette phrase
-        A->>G: Met à jour le brouillon
-        A->>P: Présente à nouveau
-    end
-    P->>A: Envoie
-    A->>G: Envoie le brouillon, pose les libellés
-    A->>AT: Met à jour la fiche
-    A->>P: Mail envoyé, fiche à jour
-```
+![Frise du traitement d'un mail en treize étapes, avec la boucle « Vous corrigez » : rien n'est envoyé tant que vous n'avez pas validé le brouillon.](docs/visuels/05-traitement-mail.excalidraw.svg)
 
 Si la plateforme ne permet pas l'envoi, l'assistant vous dit où retrouver le brouillon et vous l'envoyez depuis
 Gmail. Les mails sont toujours envoyés depuis l'alias de recrutement de la crèche, jamais depuis votre adresse
@@ -263,14 +168,7 @@ Ces règles sont inscrites dans les instructions du plugin et s'appliquent à to
 Quand quelqu'un d'autre reprend le recrutement, il installe le plugin avec la même phrase, puis dit « je reprends
 le recrutement ». La configuration de la crèche est conservée.
 
-```mermaid
-flowchart TD
-    S["La nouvelle personne dit<br/>je reprends le recrutement"] --> C["L'assistant charge les paramètres<br/>et montre qui est enregistré"]
-    C --> R["Il pose seulement le bloc responsable<br/>prénom, nom, fonction, signature"]
-    R --> Q["Il demande si le registre avec les familles change"]
-    Q --> P["Il propose de revoir ce qui change souvent<br/>adresses mail, lien de visio, direction"]
-    P --> M["Mise à jour, relecture, récapitulatif"]
-```
+![Passation en six étapes : la nouvelle personne reprend le recrutement, l'assistant charge les paramètres, pose le bloc responsable puis propose de revoir ce qui change souvent.](docs/visuels/06-passation.excalidraw.svg)
 
 ## Vos données
 
@@ -383,6 +281,13 @@ Voir `CLAUDE.md` (même contenu dans `AGENTS.md`) et `docs/CONVENTIONS-MODELE.md
 `python -m pytest tests`. Après toute modification du dossier `recrutement-creche/`, reconstruire les fichiers
 à télécharger : `python outils/construire.py`.
 
+Les schémas sont dans `docs/visuels/`. Pour en modifier un, glissez le fichier `.excalidraw.svg` dans
+excalidraw.com, modifiez-le, puis exportez-le en SVG avec l'option « Intégrer la scène ».
+
 ## Licence
 
 MIT.
+
+Logos des schémas : Simple Icons (CC0) pour Claude, Gmail, Google Drive, Google Agenda, Airtable et GitHub ;
+Lobe Icons (licence MIT, copyright LobeHub) pour OpenAI et Codex. Ces marques appartiennent à leurs détenteurs
+respectifs. Elles servent seulement à signaler une compatibilité et n'impliquent aucun partenariat.
