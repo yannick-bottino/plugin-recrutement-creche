@@ -79,7 +79,7 @@ Une ligne = un modèle de mail. Le plugin retrouve un modèle par son `Nom du te
 | Objet | Texte sur une ligne | Objet du mail |
 | Corps | Texte multiligne | Corps du mail avec ses variables |
 
-Modèles à créer (les noms sont ceux que le plugin cherche) :
+Modèles à créer (noms standard utilisés à la création ; le plugin retrouve chaque modèle par la clé `modeles.*` des paramètres, qui peut porter un autre nom si la crèche avait déjà ses modèles) :
 
 | Nom du template | Étape liée | Usage |
 |---|---|---|

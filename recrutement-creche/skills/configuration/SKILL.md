@@ -28,7 +28,10 @@ table. La liste complète des clés, avec la question à poser pour chacune, est
    ensuite de l'enregistrer dans la table.
 4. Si le connecteur Airtable n'est pas disponible : le dire, expliquer comment l'activer (section B, étape 1) et
    ne rien inventer en attendant.
-5. Lire la table une fois par conversation suffit, sauf si elle vient d'être modifiée.
+5. Si une clé `modeles.*` manque (configuration antérieure à la version 1.1.0), utiliser le nom standard
+   du modèle (valeur d'exemple dans `references/parametres.md`) et proposer de faire le rapprochement
+   (section B, étape 2, point 4).
+6. Lire la table une fois par conversation suffit, sauf si elle vient d'être modifiée.
 
 ## B. Configuration complète (première installation)
 
@@ -65,10 +68,22 @@ ou Agenda, on peut continuer et marquer les paramètres concernés `A_RENSEIGNER
    dernier recours, lui donner la liste des champs à créer à la main.
 3. Créer la table `Paramètres` : champs `Clé` (texte, champ titre), `Valeur` (texte long), `Description` (texte
    long), `Portée` (sélection : crèche, responsable).
-4. Si la table `Templates Mails` est vide : proposer d'y ajouter les six modèles de `references/modeles-mails.md`.
-   Les montrer d'abord en résumé (nom et objet), créer après accord. Avant de créer « Confirmation RDV 2 »,
-   demander les consignes pratiques de la crèche (accès, code, chaussures, poussettes…) et remplacer la ligne
-   `[Consignes pratiques de la crèche : à compléter]` par la réponse. Au tutoiement, transposer les modèles.
+4. **Modèles de mails** (même si la base existait avant le plugin). Lire toutes les lignes de la table des
+   modèles (`{{airtable.table_templates}}`). Si ses champs n'ont pas les noms `Nom du template`, `Objet`,
+   `Corps`, le signaler et demander quels champs utiliser, sans rien renommer. Puis rapprocher chacun des six
+   rôles d'un modèle existant : premier contact, confirmation RDV 1, réservation RDV 2, confirmation RDV 2,
+   confirmation RDV 3, confirmation d'inscription. Ordre de recherche : le nom exact standard (voir
+   `references/modeles-mails.md`), sinon un nom proche (mêmes mots clés, par exemple « réservation » et
+   « RDV 2 », quel que soit le suffixe), sinon le champ `Étape liée`. Ne jamais deviner en silence : en cas de
+   doute entre deux modèles, demander.
+   - Présenter le rapprochement en tableau (rôle, modèle trouvé, objet) et le faire confirmer. Les six clés
+     `modeles.*` (valeur : le `Nom du template` exact) sont enregistrées à l'étape 5.
+   - Pour chaque rôle **sans** modèle : proposer d'ajouter seulement ce modèle-là depuis
+     `references/modeles-mails.md` (résumé nom et objet d'abord, création après accord). Avant de créer
+     « Confirmation RDV 2 », demander les consignes pratiques de la crèche (accès, code, chaussures,
+     poussettes…) et remplacer la ligne `[Consignes pratiques de la crèche : à compléter]` par la réponse. Au
+     tutoiement, transposer le modèle. Ne jamais modifier, renommer ni supprimer un modèle existant.
+   - Base neuve : proposer les six modèles d'un coup, avec leurs noms standard, selon la même règle.
 
 ### Étape 3 : les questions
 
@@ -102,7 +117,8 @@ recrutement) et le faire valider tel quel.
 ### Étape 5 : enregistrer et vérifier
 
 1. Écrire une ligne par clé dans `Paramètres` (`Clé`, `Valeur`, `Description` reprise du dictionnaire,
-   `Portée`). Les valeurs inconnues valent `A_RENSEIGNER`.
+   `Portée`), y compris les six clés `modeles.*` issues du rapprochement. Les valeurs inconnues valent
+   `A_RENSEIGNER`.
 2. Relire la table et afficher un récapitulatif court : ce qui est configuré, ce qui reste `A_RENSEIGNER`.
 3. Test à blanc, sans rien envoyer : chercher les mails non lus du libellé de recrutement et compter les fiches
    par `Etat`. Montrer le résultat en deux lignes.
@@ -125,6 +141,10 @@ Déclencheurs : « je reprends le recrutement », « je remplace X », ou une ta
 
 « Change ma signature », « le lien de visio a changé »… Charger les paramètres, montrer la valeur actuelle,
 écrire la nouvelle après confirmation, relire la ligne.
+
+« Un modèle a été renommé ou ajouté dans Airtable » se règle en refaisant le rapprochement pour le rôle
+concerné (section B, étape 2, point 4) : relire la table des modèles, proposer le modèle trouvé, faire
+confirmer, puis mettre à jour la clé `modeles.*` correspondante.
 
 ## E. Règles de la configuration
 

@@ -95,3 +95,16 @@ d'une valeur `A_RENSEIGNER`, il la demande et propose de l'enregistrer.
 | `drive.suivi_dossiers` | Google Sheet de suivi des pièces des dossiers | | identifiant de fichier | détecté ou créé | crèche |
 | `drive.fiche_contacts` | Fiche contacts de l'année (annuaire des familles) | | identifiant de fichier | détecté | crèche |
 | `drive.questionnaire_modele` | Questionnaire famille modèle (enquête CAF) à copier pour chaque famille | | identifiant de fichier | détecté | crèche |
+
+## 7. Les modèles de mails
+
+Chaque valeur est le `Nom du template` exact du modèle dans la table `{{airtable.table_templates}}`. Les noms standard ci-dessous valent pour une base créée par le plugin ; une crèche qui avait déjà ses modèles garde les siens (voir `SKILL.md`, section B, étape 2).
+
+| Clé | Ce que c'est | Question | Exemple | Source | Portée |
+|---|---|---|---|---|---|
+| `modeles.premier_contact` | Modèle du premier contact (réponse à une nouvelle demande) | (rapprocher des modèles existants, voir configuration) | Mail RDV 1 (premier contact) | détecté ou créé | crèche |
+| `modeles.confirmation_rdv1` | Modèle de confirmation du RDV 1 | (rapprocher des modèles existants, voir configuration) | Confirmation RDV 1 | détecté ou créé | crèche |
+| `modeles.reservation_rdv2` | Modèle du mail de réservation du RDV 2 | (rapprocher des modèles existants, voir configuration) | Mail réservation RDV 2 | détecté ou créé | crèche |
+| `modeles.confirmation_rdv2` | Modèle de confirmation du RDV 2 | (rapprocher des modèles existants, voir configuration) | Confirmation RDV 2 | détecté ou créé | crèche |
+| `modeles.confirmation_rdv3` | Modèle de confirmation du RDV 3 | (rapprocher des modèles existants, voir configuration) | Confirmation RDV 3 | détecté ou créé | crèche |
+| `modeles.confirmation_inscription` | Modèle du mail de confirmation d'inscription | (rapprocher des modèles existants, voir configuration) | Mail confirmation inscription | détecté ou créé | crèche |

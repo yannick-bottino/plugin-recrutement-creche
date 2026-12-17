@@ -4,7 +4,7 @@ Cas : famille déjà passée par les RDV 1, 2 et 3 (accord de principe après le
 
 ## Mail de confirmation à la famille (depuis `{{emails.recrutement}}`)
 
-Reprendre les éléments pratiques du modèle « Confirmation RDV 2 » de la table `Templates Mails` (`{{airtable.table_templates}}`) :
+Reprendre les éléments pratiques du modèle `{{modeles.confirmation_rdv2}}` de la table des modèles (`{{airtable.table_templates}}`) :
 
 - le créneau d'observation, l'adresse `{{creche.adresse}}` et le téléphone `{{creche.telephone}}` ;
 - les consignes pratiques d'arrivée et de déroulé, telles qu'elles figurent dans le modèle : ne pas les recopier de mémoire.
